@@ -1,0 +1,24 @@
+name: AxeSMP
+version: '1.0.0'
+main: dev.axesmp.AxeSmpPlugin
+api-version: '26.3'
+commands:
+  set:
+    description: Set a player's axe tier
+    usage: /set tier <player> <1|2|3> [element]
+    permission: axesmp.admin
+  giveaxe:
+    description: Give a player an axe
+    usage: /giveaxe <player> <element|random> [tier]
+    permission: axesmp.admin
+  remove:
+    description: Take axes away from a player
+    usage: /remove <player> <element|all>
+    permission: axesmp.admin
+  reroller:
+    description: Give the reroller item
+    usage: /reroller [player] [amount]
+    permission: axesmp.admin
+permissions:
+  axesmp.admin:
+    default: op

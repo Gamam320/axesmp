@@ -1,0 +1,19 @@
+# Attack damage per tier. Netherite sword = 8, diamond = 7, iron = 6.
+damage:
+  tier1: 6
+  tier2: 7
+  tier3: 8
+
+kills:
+  tier2: 2        # kills needed to go from tier 1 to 2
+  tier3: 3        # MORE kills needed to go from tier 2 to 3
+  count-mobs: false
+
+# Seconds. The on-screen number shows at most 99.
+cooldowns:
+  air:   { ability1: 8,  ability2: 20, ability3: 75 }
+  earth: { ability1: 45, ability2: 30, ability3: 75 }
+  fire:  { ability1: 10, ability2: 30, ability3: 80 }
+  water: { ability1: 45, ability2: 30, ability3: 80 }
+  solar: { ability1: 15, ability2: 35, ability3: 99 }
+  lunar: { ability1: 15, ability2: 35, ability3: 99 }
