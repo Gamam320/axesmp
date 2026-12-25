@@ -15,8 +15,10 @@ jobs:
           java-version: '25'
       - name: Build plugin and resource pack
         run: |
+          ZIP=$(ls AxeSMP-source*.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$ZIP" ]; then unzip -q -o "$ZIP" -d unpacked; cd unpacked; fi
           POM=$(find . -name pom.xml | head -n 1)
-          if [ -z "$POM" ]; then echo "::error::pom.xml is missing. Upload the unzipped project files."; exit 1; fi
+          if [ -z "$POM" ]; then echo "::error::Upload AxeSMP-source.zip to the main page of the repo."; exit 1; fi
           cd "$(dirname "$POM")"
           if [ ! -f resourcepack/pack.mcmeta ]; then echo "::error::The resourcepack folder is missing."; exit 1; fi
           mvn -B package
