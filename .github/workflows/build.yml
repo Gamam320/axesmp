@@ -1,0 +1,33 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build plugin and resource pack
+        run: |
+          POM=$(find . -name pom.xml | head -n 1)
+          if [ -z "$POM" ]; then echo "::error::pom.xml is missing. Upload the unzipped project files."; exit 1; fi
+          cd "$(dirname "$POM")"
+          if [ ! -f resourcepack/pack.mcmeta ]; then echo "::error::The resourcepack folder is missing."; exit 1; fi
+          mvn -B package
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp target/AxeSMP.jar "$GITHUB_WORKSPACE/out/"
+          (cd resourcepack && zip -q -r -X "$GITHUB_WORKSPACE/out/AxeSMP-pack.zip" .)
+          sha1sum "$GITHUB_WORKSPACE/out/AxeSMP-pack.zip" | cut -d' ' -f1 > "$GITHUB_WORKSPACE/out/pack-sha1.txt"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" out/* \
+            --title "Build ${{ github.run_number }}" \
+            --notes "Resource pack SHA-1: $(cat out/pack-sha1.txt)"
